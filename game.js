@@ -1,9 +1,9 @@
-const SKD=['img/cue-00.png','img/cue-01.png','img/cue-02.png','img/cue-03.png','img/cue-04.png','img/cue-05.png','img/cue-06.png','img/cue-07.png','img/cue-08.png','img/cue-09.png','img/cue-10.png','img/cue-11.png','img/cue-12.png','img/cue-13.png','img/cue-14.png','img/cue-15.png','img/cue-16.png','img/cue-17.png','img/cue-18.png','img/cue-19.png','img/cue-20.png','img/cue-21.png','img/cue-22.png','img/cue-23.png','img/cue-24.png','img/cue-25.png','img/cue-26.png','img/cue-27.png','img/cue-28.png','img/cue-29.png','img/cue-30.png','img/cue-31.png','img/cue-32.png','img/cue-33.png','img/cue-34.png','img/cue-35.png','img/cue-36.png','img/cue-37.png'];
+const SKD=['cue-00.png','cue-01.png','cue-02.png','cue-03.png','cue-04.png','cue-05.png','cue-06.png','cue-07.png','cue-08.png','cue-09.png','cue-10.png','cue-11.png','cue-12.png','cue-13.png','cue-14.png','cue-15.png','cue-16.png','cue-17.png','cue-18.png','cue-19.png','cue-20.png','cue-21.png','cue-22.png','cue-23.png','cue-24.png','cue-25.png','cue-26.png','cue-27.png','cue-28.png','cue-29.png','cue-30.png','cue-31.png','cue-32.png','cue-33.png','cue-34.png','cue-35.png','cue-36.png','cue-37.png'];
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const W=800,H=400,R=12,M=34,PR=24,N=5;
 const pockets=[[M-8,M-8],[W-M+8,M-8],[M-8,H-M+8],[W-M+8,H-M+8],[W/2,M-12],[W/2,H-M+12]];
 const cols=['#f5c400','#1e4fd8','#d62828','#6a2c91','#f77f00','#1b8a3a','#7a1f1f','#111','#f5c400','#1e4fd8','#d62828','#6a2c91','#f77f00','#1b8a3a','#7a1f1f'];
-const face=new Image();face.src='img/ball8-face.jpg';
+const face=new Image();face.src='ball8-face.jpg';
 let balls,turn,scores,moving,shot,drag,over;
 let tmMiss=[0,0],tmDl=0,tmIdle=false,tmKey='',bot=false,botBusy=false,online=false,me=0,code='',ref=null,names=['Jogador 1','Jogador 2'],lastShot=0,lastState=0,first=true,amReady=false,curMsg='';
 let grp=[null,null],hand=false,hv=null,placing=false,pend=null,fx=[],brkDone=false;
