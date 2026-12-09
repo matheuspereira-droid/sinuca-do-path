@@ -38,6 +38,7 @@
     <button class="card " id="mLocal"><span class="ico"><i class="g sp-people"></i></span><span><b>Jogo local</b><small>Dois jogadores no mesmo aparelho</small></span></button>
     <button class="card " id="mOnline"><span class="ico"><i class="g sp-globe"></i></span><span><b>Multiplayer online</b><small>Sala com código para jogar com um amigo</small></span></button>
     <button class="card " id="clPr"><span class="ico"><i class="g sp-ball"></i></span><span><b>Treino</b><small>Mesa livre, sem regras nem adversário</small></span></button>
+    <button class="card " id="clPc"><span class="ico"><i class="g sp-ball"></i></span><span><b>Mini-desafios</b><small>Fases curtas com meta e poucas moedas</small></span></button>
     <button class="alt" id="clBack"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
   </div>
   <div class="cards" id="mmBtns" hidden>
@@ -80,6 +81,7 @@
     <button id="bMk" class="bt"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Criar sala online</button>
     <div class="or">ou entre numa sala</div>
     <label class="fld"><svg viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg><input id="inCode" placeholder="Código" maxlength="4" autocapitalize="characters"></label>
+    <button id="bLast" class="alt bt" hidden></button>
     <button id="bJn" class="bt"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M3 12h12M10 7l5 5-5 5"/></svg>Entrar</button>
     <button id="bLc" class="alt bt"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
   </div>
@@ -92,6 +94,8 @@
 </div>
 <div class="modal" id="loginEl" hidden><div class="box"><h2>Recompensa diária</h2><p id="loginTxt"></p><div id="loginDays"></div><div class="row"><button id="loginGo">Resgatar</button></div></div></div>
 <div class="modal" id="tourEl" hidden><div class="box"><h2>Torneio <span class="coin"></span></h2><p id="tourTxt"></p><div id="tourList"></div><div class="row"><button id="tourGo">Começar torneio</button><button id="tourClose" class="alt">Fechar</button></div></div></div>
+<div class="modal" id="pcEl" hidden><div class="box"><h2>Mini-desafios <span class="coin"></span></h2><p id="pcTxt"></p><div id="pcList"></div><div class="row"><button id="pcClose" class="alt">Fechar</button></div></div></div>
+<div class="modal" id="pcRes" hidden><div class="box"><h2 id="pcRT"></h2><p id="pcRP" style="text-align:center"></p><div class="row"><button id="pcNext">Próximo desafio</button><button id="pcRetry" class="alt">Tentar de novo</button><button id="pcMore" class="alt">Ver desafios</button></div></div></div>
 <div class="modal" id="skinsEl" hidden><div class="box wide"><h2>Tacos e feltros <span class="coin"></span></h2><div class="tabs"><button id="tabCue" class="on">Conquistas</button><button id="tabShop" class="alt">Loja</button><button id="tabFelt" class="alt">Feltros</button></div><div id="skGrid"></div>
 <div class="codeRow"><input id="codeIn" placeholder="Tem um código?" maxlength="20" autocomplete="off" autocapitalize="characters"><button id="codeBtn">Resgatar</button></div><div class="row"><button id="skClose">Fechar</button></div><button class="lnk" id="skReset">Zerar progresso</button></div></div>
 <div class="modal" id="cfgEl" hidden><div class="box wide"><h2>Configurações</h2><p id="cfgMode" style="text-align:center;margin:0 0 6px;opacity:.7"></p><p style="margin:10px 0 4px;font-weight:700;color:var(--gold)">Modo de mira (mouse)</p><div id="cfgGrid"></div><p style="margin:14px 0 4px;font-weight:700;color:var(--gold)">Som, efeitos e ajuda</p><div id="cfgSnd"></div><div class="sc"><button id="sRe">Reiniciar</button><button id="sRu">Regras</button></div><div class="sc"><button id="sSk">Skins e feltros</button><button id="sFs">Tela cheia</button></div><div class="sc"><button id="sRs" class="alt" hidden>Desistir da partida</button></div><p style="opacity:.7;font-size:.82rem;margin-top:12px">No celular (toque) sempre vale o modo clássico, pois não existe botão direito.</p><div class="row"><button id="cfgClose">Fechar</button></div></div></div>
