@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sinuca do Path</title>
+<meta name="claude:search" content="Jogo de sinuca (8-ball) no navegador com três modos: sozinho contra o computador, jogo local para dois jogadores e multiplayer online em salas com código de 4 letras. Mesa verde realista, faltas, bola branca na mão e animações.">
+<meta name="description" content="Sinuca (8-ball) no navegador: grupos lisas e listradas, faltas, bola branca na mão e animações. Sem dependências.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='38' fill='%23111'/%3E%3Ccircle cx='40' cy='38' r='17' fill='%23fff'/%3E%3Ctext x='40' y='46' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='22'%3E8%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0705">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sinuca">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="inmenu">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#c8902c"/></linearGradient></defs></svg>
+<div id="bg"></div><div class="cone"></div>
+<canvas id="mbg" width="800" height="400"></canvas>
+<div id="menu">
+  <span class="coin chip" id="coinChip"></span>
+  <div id="dcTimer"></div>
+  <button class="ic mini mini2" id="cfgBtn" title="Configurações" aria-label="Configurações"><i class="g sp-gear2"></i></button>
+  <button class="ic mini" id="stBtn" title="Estatísticas" aria-label="Estatísticas"><i class="g sp-bars"></i></button>
+  <img class="brand" alt="Sinuca do Path" src="img/logo.png">
+  <div class="cards" id="mainBtns">
+    <button class="card hot" id="mSolo"><span class="ico"><svg viewBox="0 0 80 80"><defs><radialGradient id="gb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#666"/><stop offset=".5" stop-color="#151515"/><stop offset="1" stop-color="#000"/></radialGradient></defs><circle cx="40" cy="40" r="36" fill="url(#gb)" stroke="#f0cf73" stroke-width="3"/><circle cx="40" cy="38" r="16" fill="#fff"/><text x="40" y="45" text-anchor="middle" font-family="Bungee,Arial Black,sans-serif" font-size="21" fill="#111">8</text><ellipse cx="27" cy="21" rx="10" ry="5" fill="#fff" opacity=".25" transform="rotate(-30 27 21)"/></svg></span><span><b>Sinuca</b><small>Bola 8 · lisas e listradas</small></span></button>
+    <button class="card " id="mMM"><span class="ico"><svg viewBox="0 0 56 52"><defs><radialGradient id="gr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a90"/><stop offset=".6" stop-color="#d62828"/><stop offset="1" stop-color="#6e0f0f"/></radialGradient><radialGradient id="gy" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff2a0"/><stop offset=".6" stop-color="#f5c400"/><stop offset="1" stop-color="#8a6a00"/></radialGradient></defs><circle cx="18" cy="31" r="16" fill="url(#gr)"/><circle cx="38" cy="21" r="16" fill="url(#gy)"/></svg></span><span><b>Mata-mata</b><small>Duas cores, sem bola branca</small></span></button>
+    <button class="card " id="tourBtn"><span class="ico"><svg viewBox="0 0 56 52"><path d="M14 8h28v12a14 14 0 0 1-28 0Z" fill="none" stroke="#f0cf73" stroke-width="4" stroke-linejoin="round"/><path d="M14 12H6c0 9 4 13 9 14M42 12h8c0 9-4 13-9 14M28 34v8M18 44h20" fill="none" stroke="#f0cf73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Torneio</b><small id="tourSubEl"></small></span></button>
+    <button class="card " id="dcBtn"><span class="ico"><svg viewBox="0 0 56 52"><circle cx="28" cy="26" r="20" fill="none" stroke="#f0cf73" stroke-width="4"/><path d="M28 13v14l9 6" fill="none" stroke="#f0cf73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Desafio do dia</b><small id="dcSub"></small></span></button>
+    <button class="card " id="skBtn"><span class="ico"><i class="g sp-palette"></i></span><span><b>Tacos</b><small id="skCount"></small></span></button>
+  </div>
+  <div class="cards" id="clBtns" hidden>
+    <p>Sinuca: como quer jogar?</p>
+    <button class="card hot" id="clBot"><span class="ico"><i class="g sp-robot"></i></span><span><b>Contra o computador</b><small>Escolha a dificuldade</small></span></button>
+    <button class="card " id="mLocal"><span class="ico"><i class="g sp-people"></i></span><span><b>Jogo local</b><small>Dois jogadores no mesmo aparelho</small></span></button>
+    <button class="card " id="mOnline"><span class="ico"><i class="g sp-globe"></i></span><span><b>Multiplayer online</b><small>Sala com código para jogar com um amigo</small></span></button>
+    <button class="card " id="clPr"><span class="ico"><i class="g sp-ball"></i></span><span><b>Treino</b><small>Mesa livre, sem regras nem adversário</small></span></button>
+    <button class="alt" id="clBack"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
+  </div>
+  <div class="cards" id="mmBtns" hidden>
+    <p>Mata-mata: como quer jogar?</p>
+    <div class="seg" id="mmSeg"><span>Bolas por jogador</span><button data-n="4">4</button><button data-n="6">6</button><button data-n="8">8</button></div>
+    <button class="card hot" id="mmBot"><span class="ico"><i class="g sp-robot"></i></span><span><b>Contra o computador</b><small>Escolha a dificuldade</small></span></button>
+    <button class="card " id="mmLocal"><span class="ico"><i class="g sp-people"></i></span><span><b>Jogo local</b><small>Dois jogadores no mesmo aparelho</small></span></button>
+    <button class="card " id="mmOnline"><span class="ico"><i class="g sp-globe"></i></span><span><b>Multiplayer online</b><small>Sala com código para jogar com um amigo</small></span></button>
+    <button class="alt" id="mmBack"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
+  </div>
+  <div class="cards" id="diffBtns" hidden>
+    <p>Escolha a dificuldade</p>
+    <button class="card" data-d="easy"><span class="ico lv l1"><u></u><u></u><u></u><u></u></span><span><b>Fácil</b><small>O computador erra bastante</small></span></button>
+    <button class="card" data-d="med"><span class="ico lv l2"><u></u><u></u><u></u><u></u></span><span><b>Médio</b><small>Mira boa, com alguns erros</small></span></button>
+    <button class="card" data-d="hard"><span class="ico lv l3"><u></u><u></u><u></u><u></u></span><span><b>Difícil</b><small>Quase não erra</small></span></button>
+    <button class="card" data-d="imp"><span class="ico lv l4"><u></u><u></u><u></u><u></u></span><span><b>Impossível</b><small>Calcula cada tacada. Boa sorte.</small></span></button>
+    <button class="alt" id="dBack"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
+  </div>
+</div>
+<div id="game" hidden>
+  <div class="lamp"><i class="cord"></i><i class="shade"></i><i class="bulb"></i></div>
+  <div class="top">
+    <div class="tl"><button class="ic" id="bMenu" title="Voltar ao menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="plate on" id="p0"><div class="av" id="av0">1</div><div class="pi"><b id="n0">Jogador 1</b><span class="meta" id="s0">mesa aberta</span><i id="t0" class="tray"></i></div><span class="wn" id="w0" hidden></span></div></div>
+    <div class="tr"><div class="plate r" id="p1"><div class="av" id="av1">2</div><div class="pi"><b id="n1">Jogador 2</b><span class="meta" id="s1">mesa aberta</span><i id="t1" class="tray"></i></div><span class="wn" id="w1" hidden></span></div><button class="ic" id="bCfg" title="Configurações" aria-label="Configurações"><i class="g sp-gear2"></i></button></div>
+  </div>
+  <div class="rot">Gire o celular para jogar na horizontal</div>
+  <div id="roomInfo" hidden></div>
+  <div class="stage" id="stage"><canvas id="c" width="800" height="400"></canvas></div>
+  <div class="foot">
+    <p id="msg"></p>
+    <div id="reacts" hidden><button>Boa!</button><button>Ops</button><button>Mandou bem</button><button>GG</button></div>
+    <div class="hid"><button id="nv">Novo</button><button id="bRules">Regras</button><span id="modeEl"></span><button id="mt">Som</button><button id="bSk">Skins</button><button id="bFs">Tela cheia</button></div>
+    <small id="hint"></small>
+  </div>
+  <div class="lobby" id="lobby" hidden>
+    <span class="crown"><svg viewBox="0 0 64 46"><path d="M6 36 2 10l16 12L32 4l14 18L62 10l-4 26Z" fill="url(#gc)" stroke="#7a4f12" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="38" width="52" height="5" rx="2" fill="url(#gc)" stroke="#7a4f12" stroke-width="1.5"/></svg></span>
+    <button class="ic x" id="bLcX" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h3><i class="g sp-globe2"></i>Multiplayer Online</h3>
+    <label class="fld"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><input id="inName" placeholder="Seu nome" maxlength="14"></label>
+    <button id="bMk" class="bt"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Criar sala online</button>
+    <div class="or">ou entre numa sala</div>
+    <label class="fld"><svg viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg><input id="inCode" placeholder="Código" maxlength="4" autocapitalize="characters"></label>
+    <button id="bJn" class="bt"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M3 12h12M10 7l5 5-5 5"/></svg>Entrar</button>
+    <button id="bLc" class="alt bt"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
+  </div>
+  <div class="modal" id="rules" hidden><div class="box"><h2>Regras</h2><p id="rulesTxt">• A mesa tem 15 bolas, como na sinuca de verdade: 7 lisas (1 a 7), 7 listradas (9 a 15) e a bola 8.<br>
+• Mesa aberta: depois da quebra, a 1ª bola encaçapada sem falta define o seu grupo (lisas ou listradas); o outro jogador fica com o oposto.<br>
+• Acerte primeiro uma bola do seu grupo. Encaçapou uma do seu grupo? Joga de novo.<br>
+• Faltas: branca cai, não toca em bola, bola errada primeiro, ou nenhuma bola toca a tabela depois da batida. O adversário joga com a branca na mão: toque ou arraste na mesa para colocá-la onde quiser.<br>
+• Limpou seu grupo? Mire na bola 8. Quem encaçapa a 8 no fim vence; quem encaçapa a 8 antes da hora ou com falta perde.</p><div class="row"><button id="rClose">Entendi</button></div></div></div>
+  <div class="modal" id="endEl" hidden><div class="box"></div></div>
+</div>
+<div class="modal" id="loginEl" hidden><div class="box"><h2>Recompensa diária</h2><p id="loginTxt"></p><div id="loginDays"></div><div class="row"><button id="loginGo">Resgatar</button></div></div></div>
+<div class="modal" id="tourEl" hidden><div class="box"><h2>Torneio <span class="coin"></span></h2><p id="tourTxt"></p><div id="tourList"></div><div class="row"><button id="tourGo">Começar torneio</button><button id="tourClose" class="alt">Fechar</button></div></div></div>
+<div class="modal" id="skinsEl" hidden><div class="box wide"><h2>Tacos e feltros <span class="coin"></span></h2><div class="tabs"><button id="tabCue" class="on">Conquistas</button><button id="tabShop" class="alt">Loja</button><button id="tabFelt" class="alt">Feltros</button></div><div id="skGrid"></div>
+<div class="codeRow"><input id="codeIn" placeholder="Tem um código?" maxlength="20" autocomplete="off" autocapitalize="characters"><button id="codeBtn">Resgatar</button></div><div class="row"><button id="skClose">Fechar</button></div><button class="lnk" id="skReset">Zerar progresso</button></div></div>
+<div class="modal" id="cfgEl" hidden><div class="box wide"><h2>Configurações</h2><p id="cfgMode" style="text-align:center;margin:0 0 6px;opacity:.7"></p><p style="margin:10px 0 4px;font-weight:700;color:var(--gold)">Modo de mira (mouse)</p><div id="cfgGrid"></div><p style="margin:14px 0 4px;font-weight:700;color:var(--gold)">Som, efeitos e ajuda</p><div id="cfgSnd"></div><div class="sc"><button id="sRe">Reiniciar</button><button id="sRu">Regras</button></div><div class="sc"><button id="sSk">Skins e feltros</button><button id="sFs">Tela cheia</button></div><div class="sc"><button id="sRs" class="alt" hidden>Desistir da partida</button></div><p style="opacity:.7;font-size:.82rem;margin-top:12px">No celular (toque) sempre vale o modo clássico, pois não existe botão direito.</p><div class="row"><button id="cfgClose">Fechar</button></div></div></div>
+<div class="modal" id="rewardEl" hidden><div class="box reward"><div class="rays"></div><div class="rwTop">NOVA SKIN! </div><canvas id="rwCv" width="412" height="60"></canvas><h2 id="rwName"></h2><p id="rwNeed" style="text-align:center;opacity:.85"></p><div class="row"><button id="rwUse">Equipar agora</button><button id="rwOk" class="alt">Continuar</button></div></div></div>
+<div id="tmEl" hidden></div>
+<div id="finePanel" hidden><button class="ic" id="fnM" aria-label="Ajustar para a esquerda">-</button><div class="fsl"><input type="range" id="fine" min="-100" max="100" value="0" aria-label="Ajuste fino da mira"></div><button class="ic" id="fnP" aria-label="Ajustar para a direita">+</button><button class="ic" id="fnX" aria-label="Refazer mira"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="modal" id="dcEl" hidden><div class="box"><h2>Desafio do dia</h2><div class="dcT" id="dcTxt"></div><div class="prog"><i id="dcBar"></i></div><div class="dcS" id="dcStat"></div><div class="dcS" id="dcInfo"></div><div class="dcS">Cada desafio concluído vale 200 moedas. Além disso: 5 desafios = feltro Cinza Ardósia · 15 desafios = taco Relâmpago</div><div class="dcS" id="dcLeft"></div><div class="row"><button id="dcClose">Fechar</button></div></div></div>
+<div class="modal" id="statsEl" hidden><div class="box wide"><h2>Estatísticas</h2><div id="statGrid"></div><div class="row"><button id="statsClose">Fechar</button></div></div></div>
+<div id="toast"></div>
+
+<script src="js/game.js"></script>
+</body>
+</html>
